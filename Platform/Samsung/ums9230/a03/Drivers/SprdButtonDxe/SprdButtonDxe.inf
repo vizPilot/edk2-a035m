@@ -1,0 +1,40 @@
+# SprdButtonDxe.inf
+#
+#  Copyright (c) 2026, hxzbaka. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: GPL-2.0-only
+#
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SprdButtonDxe
+  FILE_GUID                      = 7C88D769-D8B2-4E47-AAD8-81C065443FA8
+  MODULE_TYPE                    = DXE_DRIVER
+  ENTRY_POINT                    = SprdButtonDxeEntry
+
+[Sources]
+  SprdButtonDxe.c
+  SprdButtonDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Silicon/Spreadtrum/SprdPkg/SprdPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  DebugLib
+  IoLib
+
+[Protocols]
+  gEfiSimpleTextInProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiClockProtocolGuid
+  gSprdGpioProtocolGuid
+
+[Guids]
+  gEfiConsoleInDeviceGuid
+
+[Depex]
+  gSprdGpioProtocolGuid
