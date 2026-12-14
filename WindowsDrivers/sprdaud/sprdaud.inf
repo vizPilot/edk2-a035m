@@ -3,7 +3,7 @@ Signature="$WINDOWS NT$"
 Class=MEDIA
 ClassGuid={4d36e96c-e325-11ce-bfc1-08002be10318}
 Provider=%ProviderName%
-DriverVer=01/01/2026,3.1.0.0
+DriverVer=01/01/2026,3.3.0.0
 CatalogFile=sprdaud.cat
 PnpLockdown=1
 

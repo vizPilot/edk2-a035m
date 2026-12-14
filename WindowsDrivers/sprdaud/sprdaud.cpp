@@ -436,10 +436,11 @@ private:
             ULONG avail = (curPos >= s->m_ReadPos)
                         ? (curPos - s->m_ReadPos)
                         : (s->m_BufSize - s->m_ReadPos + curPos);
-            /* Cap per-tick feed to 10 ms (480 frames = 1920 bytes) */
-            if (avail > 1920) {
-                s->m_ReadPos = (curPos + s->m_BufSize - 1920) % s->m_BufSize;
-                avail = 1920;
+            /* Cap per-tick feed to 240 frames (960 bytes = 5 ms), keeping well
+             * inside the 256-sample VBC AP FIFO depth. */
+            if (avail > 960) {
+                s->m_ReadPos = (curPos + s->m_BufSize - 960) % s->m_BufSize;
+                avail = 960;
             }
             avail &= ~3U;
             while (avail >= 4) {
@@ -458,7 +459,7 @@ private:
         if (rearm) {
             EXT_SET_PARAMETERS sp;
             ExInitializeSetTimerParameters(&sp);
-            ExSetTimer(s->m_Timer, -50000LL, 0, &sp); /* next 5 ms tick */
+            ExSetTimer(s->m_Timer, -20000LL, 0, &sp); /* next 2 ms tick (96 frames << 256-sample VBC FIFO) */
         }
         InterlockedDecrement(&s->m_InTimer);
     }
@@ -637,7 +638,7 @@ public:
             if (m_Timer) {
                 EXT_SET_PARAMETERS sp;
                 ExInitializeSetTimerParameters(&sp);
-                ExSetTimer(m_Timer, -50000LL, 0, &sp);
+                ExSetTimer(m_Timer, -20000LL, 0, &sp);
             }
         } else if (State != KSSTATE_RUN && prev == KSSTATE_RUN) {
             if (m_Timer)
