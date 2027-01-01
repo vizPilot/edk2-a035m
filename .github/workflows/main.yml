@@ -56,6 +56,10 @@ jobs:
         run: |
           mkdir -p out
           cp workspace/uefi-x6525-kernel "out/uefi-x6525-${{ matrix.mode }}-kernel"
+          EFI_APP=$(find workspace/Build -name SwitchSlotsApp.efi | head -n 1 || true)
+          if [ -n "$EFI_APP" ]; then
+            cp "$EFI_APP" "out/SwitchSlotsApp-${{ matrix.mode }}.efi"
+          fi
           # Stock X6525 U-Boot expects a non-empty ramdisk in header v4 boot.img
           printf '' | cpio -o -H newc 2>/dev/null | gzip -9 > out/dummy-initramfs
           python3 tools/mkbootimg.py \
@@ -75,3 +79,4 @@ jobs:
           path: |
             out/boot-x6525-${{ matrix.mode }}.img
             out/uefi-x6525-${{ matrix.mode }}-kernel
+            out/SwitchSlotsApp-${{ matrix.mode }}.efi

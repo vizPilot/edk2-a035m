@@ -1,18 +1,4 @@
-# SwitchSlotsApp Application
-# Copyright (C) 2021 Renard Gold <goldrenard@gmail.com>
-
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
-
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-
-# You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <https://www.gnu.org/licenses/
+# Unisoc A/B Slot Switcher UEFI Application (AOSP misc BCAB v1)
 
 [Defines]
   INF_VERSION                    = 0x00010019
@@ -26,12 +12,17 @@
   SwitchSlotsApp.c
 
 [LibraryClasses]
-  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
   UefiApplicationEntryPoint
-  BootSlotLib
+  UefiBootServicesTableLib
+  UefiLib
+  UefiRuntimeServicesTableLib
+
+[Protocols]
+  gEfiBlockIoProtocolGuid
 
 [Packages]
   MdePkg/MdePkg.dec
-  EmbeddedPkg/EmbeddedPkg.dec
   MdeModulePkg/MdeModulePkg.dec
-  Platform/RenegadePkg/RenegadePkg.dec
